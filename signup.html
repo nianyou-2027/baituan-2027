@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>百团大战 · 商家报名与作战室</title>
+<meta name="description" content="2027 中西大区百团大战：在线报名、军令状确认、店铺诊断、领取 Skill 与课程、查看我的作战室。">
+<style>
+:root{--ink:#23170E;--orange:#E8620F;--deep:#C24E0A;--bg:#FAF7F3;--card:#fff;--line:#E9E2DA;--muted:#6E655C;--soft:#FCEFE3;--good:#1F7A4D;--bad:#C0360B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.top{background:var(--ink);color:#fff;padding:18px 0;border-bottom:4px solid var(--orange)}
+.top h1{font-size:22px}.top .sub{font-size:12px;color:#F0CEB5;margin-top:6px}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.badge{background:#3A2A1B;color:#F5C9A8;border-radius:999px;padding:4px 12px;font-size:11px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px}
+.card h2{font-size:18px;margin-bottom:12px}
+.card h2 .en{font-size:11px;color:#A67440;font-weight:400;margin-left:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:900px){.grid2,.grid3{grid-template-columns:1fr}}
+.btn{background:var(--orange);color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:14px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--deep);border:1px solid var(--orange)}
+.btn.mini{padding:6px 12px;font-size:12px}
+input,select,textarea{border:1px solid var(--line);border-radius:8px;padding:11px 12px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink);width:100%}
+label{font-size:12px;color:var(--muted);display:block;margin:12px 0 5px}
+.note{font-size:12px;color:var(--muted);line-height:1.75}
+.pill{display:inline-block;border-radius:4px;padding:2px 8px;font-size:11px;margin:2px 4px 2px 0}
+.pill.good{background:#E9F5EE;color:var(--good)}.pill.bad{background:#FDECE4;color:var(--bad)}.pill.info{background:var(--soft);color:var(--deep)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:8px 6px;border-bottom:1px solid #F0EBE5;text-align:left;vertical:top}
+th{color:var(--muted);font-weight:normal;font-size:11.5px}
+td.num,th.num{text-align:right;white-space:nowrap}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.step{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:#fff}
+.step.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.action{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px;background:#FFFDFB}
+.action b{color:var(--deep)}
+.kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #F0EBE5;font-size:12.5px}
+.kv b{color:var(--deep)}
+.todo{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #F0EBE5;font-size:13px}
+.todo input{margin-top:4px;width:auto}
+footer{padding:24px 0 40px;font-size:11.5px;color:var(--muted);line-height:1.8}
+.hide{display:none!important}
+.big{font-size:28px;font-weight:700;color:var(--deep)}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;margin-top:10px}
+.chk input{width:auto;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+ <div><h1>百团大战 · 商家报名与作战室</h1><div class="sub">2027 三月新贸节 · 中西大区｜在线报名 → 军令状 → 店铺诊断 → 领取技能 → 我的作战室（示例数据）</div></div>
+ <span class="badge">对客版 · 免内网访问</span>
+</div></div>
+<div class="wrap">
+ <div class="steps" id="steps">
+  <span class="step on" data-s="1">1 填写报名</span><span class="step" data-s="2">2 军令状</span><span class="step" data-s="3">3 店铺诊断</span><span class="step" data-s="4">4 领取技能</span><span class="step" data-s="5">5 我的作战室</span>
+ </div>
+
+ <div class="card" id="step1">
+  <h2>参战报名</h2>
+  <div class="note">提交后仍需参谋长审核；<b>报名 + AWB 配置 + 军令状确认</b>三件套齐了才算有效参战。带 * 为必填。</div>
+  <div class="grid2">
+   <div><label>公司名称 *（对外展示将脱敏）</label><input id="fName" placeholder="例：成都某某家居有限公司"></div>
+   <div><label>店铺 ID *（用于生成诊断，重复报名会被拦截）</label><input id="fShop" placeholder="例：SHOP009"></div>
+   <div><label>所属区域 *</label><select id="fRegion"><option>四川</option><option>重庆</option><option>陕西</option><option>河南</option><option>湖北</option><option>湖南</option><option>江西</option><option>福建</option></select></div>
+   <div><label>主管组 / 渠道商</label><input id="fTeam" placeholder="例：成都-一组"></div>
+   <div><label>联系人姓名 *（老板或业务一号位）</label><input id="fContact"></div>
+   <div><label>手机号 *（接收三卡与复盘通知，11 位）</label><input id="fPhone" maxlength="11"></div>
+   <div><label>店铺星级 *（决定分组）</label><select id="fStar"><option value="先锋组">三星以下（先锋组）</option><option value="荣耀组">三星（荣耀组）</option><option value="荣耀组">四星及以上（荣耀组，免报名费）</option></select></div>
+   <div><label>AWB 企业版 *</label><select id="fAwb"><option value="是">已配置</option><option value="否">未配置（需先配置）</option></select></div>
+   <div><label>3 月 GMV 目标（元，信保实收口径）*</label><input id="fGmv" type="number" placeholder="建议参考近 90 天基线，常规月 1.5 倍上下"></div>
+   <div><label>L3+ 商机目标（个）</label><input id="fL3" type="number"></div>
+   <div><label>新成交买家目标（个）</label><input id="fNc" type="number"></div>
+  </div>
+  <label class="chk"><input type="checkbox" id="fAgree1"><span>我承诺：老板或业务一号位全程投入、数据真实、接受活动退出机制。</span></label>
+  <label class="chk"><input type="checkbox" id="fAgree2"><span>我知悉：以上信息仅用于本次百团报名、诊断与通知，对外展示脱敏，可随时联系参谋长修改或撤回。</span></label>
+  <div style="margin-top:14px"><button class="btn" onclick="submitForm()">提交并生成军令状</button></div>
+  <div class="note" id="formMsg" style="color:var(--bad);margin-top:8px"></div>
+ </div>
+
+ <div class="card hide" id="step2">
+  <h2>确认你的军令状</h2>
+  <div class="note">目标由你根据自己的经营数据确定，阿里不代写。AI 基线将在报名后 48h 内出具，用于参谋长复核。</div>
+  <div id="orderBox" style="margin-top:12px"></div>
+  <label class="chk"><input type="checkbox" id="fAgreeOrder"><span>我确认以上目标与承诺，并同意按军令状参战。</span></label>
+  <div style="margin-top:12px"><button class="btn" onclick="confirmOrder()">同意并生成我的店铺诊断</button> <button class="btn ghost" onclick="goStep(1)">返回修改</button></div>
+  <div class="note" id="orderMsg" style="color:var(--bad);margin-top:8px"></div>
+ </div>
+
+ <div class="card hide" id="step3">
+  <h2>你的店铺诊断</h2>
+  <div id="diag"></div>
+  <div style="margin-top:12px"><button class="btn" onclick="goStep(4)">去领取 Skill 与课程</button></div>
+ </div>
+
+ <div class="card hide" id="step4">
+  <h2>领取 Skill 与课程（AI 四关）</h2>
+  <div class="note">每关都必须提交真实业务产出，不是听完就算。点击即可复制对应提示词。</div>
+  <div class="grid2" id="courses"></div>
+  <div style="margin-top:12px"><button class="btn" onclick="enterRoom()">进入我的作战室</button></div>
+ </div>
+
+ <div class="hide" id="room">
+  <div class="card">
+   <h2 id="rName">—</h2>
+   <div id="rMeta" class="note"></div>
+   <div id="rTargets" style="margin-top:10px"></div>
+  </div>
+  <div class="card"><h2>我打得怎么样</h2><div id="rConclusion"></div><div id="rProgress" style="margin-top:12px"></div></div>
+  <div class="card"><h2>我的三张卡</h2><div class="note">进度卡 / 诊断卡 / TODO 卡，复盘直接打开用。</div><div id="rCards" class="grid3" style="margin-top:12px"></div><div style="margin-top:12px"><button class="btn ghost" onclick="downloadCards()">下载我的三张卡</button></div></div>
+  <div class="card"><h2>下一步做什么</h2><div id="rActions"></div></div>
+  <div class="grid2">
+   <div class="card"><h2>组内榜单</h2><div class="note">只显示完成率，不显示绝对金额，企业名脱敏。</div><div id="rRank" style="margin-top:8px"></div></div>
+   <div class="card"><h2>我的参谋长与复盘安排</h2><div id="rContact" class="note"></div><h2 style="margin-top:16px">本周 TODO</h2><div id="rTodo"></div></div>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>已是参战商家？直接进作战室</h2>
+  <div class="note">示例店铺 SHOP001 / SHOP002 / SHOP003，手机号任意 11 位；新报名店铺从上方第 1 步进入。</div>
+  <div class="grid2" style="align-items:end">
+   <div><input id="loginShop" placeholder="店铺 ID（如 SHOP001）"></div>
+   <div><input id="loginPhone" placeholder="报名时手机号（11 位）" maxlength="11"></div>
+  </div>
+  <div style="margin-top:10px"><button class="btn ghost" onclick="loginOld()">进入我的作战室</button></div>
+  <div class="note" id="loginMsg" style="color:var(--bad);margin-top:6px"></div>
+ </div>
+</div>
+<footer class="wrap">口径：GMV＝信保实收；L3+ 商机以国际站后台口径为准；新客＝新成交买家且首单达门槛（金额待确认）。本页为对客原型：示例数据、企业名脱敏。正式版由中台每日更新 JSON；报名数据请在授权表单中收集，勿直接在本页提交真实敏感信息。</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const pct=v=>v==null?"—":Math.round(v*100)+"%";
+const wan=v=>v==null?"—":(v/10000).toFixed(v%10000===0?0:1)+"万";
+const TP=14/31;
+const E={
+ SHOP001:{name:"成都锦***家居有限公司",region:"四川",team:"第3战队",group:"荣耀组",leader:"重庆山***科技有限公司（KOL）",po:"王主管 138****2211",gT:1500000,g:520000,lT:80,l:41,nT:15,n:6,vis:.18,reply:.78,sample:12,conv:.09,avg:.18,up:6,td:2,ta:3,reason:"样品单回访 5/12",noRev:0,todos:["剩余 7 个样品单买家分层并逐个回访（截止 3 月 20 日）","对 6 个高意向买家发信保链接（截止 3 月 21 日）"]},
+ SHOP002:{name:"重庆山***科技有限公司",region:"重庆",team:"第3战队",group:"荣耀组",leader:"本企业",po:"王主管 138****2211",gT:1200000,g:960000,lT:60,l:52,nT:10,n:9,vis:.26,reply:.86,sample:9,conv:.24,avg:.18,up:9,td:3,ta:3,reason:"",noRev:0,todos:["把本周打法整理成 1 页 SOP，在战队复盘做 10 分钟分享"]},
+ SHOP003:{name:"西安秦***设备有限公司",region:"陕西",team:"第7战队",group:"先锋组",leader:"昆明云***商贸有限公司",po:"李主管 139****6688",gT:600000,g:120000,lT:50,l:17,nT:20,n:4,vis:-.06,reply:.52,sample:5,conv:.05,avg:.16,up:1,td:1,ta:3,reason:"优品新增未完成",noRev:2,todos:["本周先补复盘（连续 2 周未参加）","新增 5 个优爆品并完善标题详情"]}
+};
+const COURSES=[
+ {t:"第 1 关 · 买家背调与分层",d:"产出：20 个目标买家背调表 + A/B/C 分层",s:"你是跨境买家背调助手。基于公司名/网站/海关数据线索，输出主营品类、采购规模推断、决策链、风险点与跟进建议，表格返回。"},
+ {t:"第 2 关 · RFQ 与报价",d:"产出：5 条 RFQ 报价单 + 跟进记录",s:"你是 RFQ 报价助手。根据 RFQ 内容与我方成本/交期/MOQ，生成专业英文报价单与 3 条差异化跟进话术，标注利润风险点。"},
+ {t:"第 3 关 · 多语种开发跟进",d:"产出：10 封开发信 + 3 轮跟进序列",s:"你是跨境开发信助手。按买家国家与角色生成开发信与 3 轮跟进序列，避免模板腔，突出一个可验证卖点。"},
+ {t:"第 4 关 · 投放诊断",d:"产出：投放诊断表 + 下周调整动作",s:"你是 P4P 诊断助手。根据消耗、点击、询盘、L3+ 与成交数据，定位浪费点，给出保留/加价/暂停清单与理由。"}
+];
+let CUR=null,NEW=null;
+function goStep(n){
+ [1,2,3,4].forEach(i=>$("step"+i).classList.toggle("hide",i!==n));
+ $("room").classList.toggle("hide",n!==5);
+ document.querySelectorAll(".step").forEach(s=>s.classList.toggle("on",+s.dataset.s===n));
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function submitForm(){
+ const name=$("fName").value.trim(),shop=$("fShop").value.trim().toUpperCase();
+ const gmv=+$("fGmv").value||0;
+ const errs=[];
+ if(!name)errs.push("请填写公司名称");
+ if(!shop)errs.push("请填写店铺 ID");
+ if(Object.keys(E).includes(shop))errs.push("该店铺已报名，请勿重复提交");
+ if(!$("fContact").value.trim())errs.push("请填写联系人");
+ if(!/^\d{11}$/.test($("fPhone").value.trim()))errs.push("手机号须为 11 位");
+ if(!gmv)errs.push("请填写 3 月 GMV 目标");
+ if(!$("fAgree1").checked||!$("fAgree2").checked)errs.push("请勾选两项承诺与隐私告知");
+ if(errs.length){$("formMsg").innerHTML=errs.join("；");return;}
+ NEW={id:shop,name,region:$("fRegion").value,team:"待区域确认",group:$("fStar").value,leader:"待区域确认（军团长）",po:"待分配参谋长（区域将在 2 个工作日内联系你）",
+  gT:gmv,g:0,lT:+$("fL3").value||0,l:0,nT:+$("fNc").value||0,n:0,vis:0,reply:0,sample:0,conv:0,avg:.18,up:0,td:0,ta:0,reason:"新报名，待参谋长复核目标",noRev:0,
+  awb:$("fAwb").value,contact:$("fContact").value,phone:$("fPhone").value,todos:["等待参谋长复核目标并完成军令状归档","完成 AWB 配置后进入正式参战名单"]};
+ if(NEW.awb==="否")NEW.todos.unshift("先完成 AWB 企业版配置（未配置不计入有效参战）");
+ $("orderBox").innerHTML=`<table>
+ <tr><td>公司 / 店铺</td><td>${esc(name)}（${esc(shop)}）</td></tr>
+ <tr><td>区域 / 分组</td><td>${NEW.region}｜${NEW.group}（${NEW.group==="荣耀组"?"比成交与实收":"比升星与新客"}）</td></tr>
+ <tr><td>3 月 GMV 目标</td><td><b>${gmv.toLocaleString()} 元</b>（信保实收口径）</td></tr>
+ <tr><td>L3+ / 新客目标</td><td>${NEW.lT} 个 / ${NEW.nT} 个</td></tr>
+ <tr><td>AWB 状态</td><td>${NEW.awb==="是"?"已配置":'<span class="pill bad">未配置：请先完成配置</span>'}</td></tr>
+ <tr><td>承诺</td><td>老板或业务一号位全程投入；自己定目标、自己签字；数据真实，接受退出机制。</td></tr>
+ <tr><td>确认人</td><td>${esc(NEW.contact)}｜${esc(NEW.phone)}</td></tr></table>`;
+ $("formMsg").textContent="";goStep(2);
+}
+function confirmOrder(){
+ if(!$("fAgreeOrder").checked){$("orderMsg").textContent="请先勾选同意军令状";return;}
+ CUR=NEW;renderDiag();goStep(3);
+}
+function rate(e){return e.gT?e.g/e.gT:0;}
+function predict(e){return{pr:rate(e)/TP,gap:Math.max(0,e.gT-e.g/TP)};}
+function weakest(e){const w=[];if(e.conv<e.avg*.75)w.push("样品单转正率低于战队均值");if(e.reply<.6)w.push("商机回复率偏低");if(e.vis<0)w.push("访客环比下滑");if(e.up<=0)w.push("优爆品无增长");if(e.awb==="否")w.push("AWB 未配置");return w.length?w.join("；"):"各环节正常（以复盘数据为准）";}
+function actionsOf(e){const a=[];if(e.awb==="否")a.push({t:"先完成 AWB 企业版配置",d:"未配置不计入有效参战，联系客户经理当天开通",s:"AWB 配置指引"});if(e.td<e.ta)a.push({t:"先补齐上周未完成动作",d:e.reason||"有动作未完成",s:"TODO 追踪表"});if(e.conv<e.avg*.75)a.push({t:"未转化样品单分层回访",d:"按 A/B/C 分层逐个回访，高意向买家发信保链接",s:"分层回访话术 Skill"});if(e.reply<.6)a.push({t:"新商机 48h 首轮回复",d:"先保证回复时效，再谈报价",s:"首轮回话模板"});if(e.vis<0)a.push({t:"P4P 结构与关键词诊断",d:"确认加预算还是换品，不盲目加钱",s:"投放诊断任务卡"});if(e.up<=0)a.push({t:"本周新增优爆品",d:"按热卖品清单选品，AI 重写标题与卖点",s:"优品标题生成 Skill"});if(e.noRev>=2)a.push({t:"先补复盘",d:"连续未复盘需先恢复节奏",s:"复盘七环节 SOP"});if(!a.length)a.push({t:"把本周打法沉淀进资产库",d:"整理成 1 页 SOP，下周复盘做 10 分钟分享",s:"打法沉淀模板"});return a;}
+function renderDiag(){
+ const e=CUR,p=predict(e);
+ $("diag").innerHTML=`<div class="note">${esc(e.name)}（${e.id}）｜${e.region} · ${e.team} · ${e.group}｜诊断时间 2027-03-14（示例）</div>
+ <div class="grid3" style="margin-top:12px">
+ <div class="action"><b>① 进度卡</b><div class="note">GMV 目标 ${wan(e.gT)}，当前 ${wan(e.g)}，完成率 ${pct(rate(e))}；L3+ ${e.l}/${e.lT}；新客 ${e.n}/${e.nT}；时间进度 ${pct(TP)}，月底预测达成 ${pct(p.pr)}${p.gap>0?"，缺口约 "+wan(p.gap):""}。</div></div>
+ <div class="action"><b>② 诊断卡</b><div class="note">最弱环节：${esc(weakest(e))}。流量：访客环比 ${pct(e.vis)}；跟进：回复率 ${pct(e.reply)}；样品单转正 ${pct(e.conv)}（均值 ${pct(e.avg)}）；货盘：优爆品 +${e.up}。</div></div>
+ <div class="action"><b>③ TODO 卡</b><div class="note">上周动作 ${e.td}/${e.ta}；连续未复盘 ${e.noRev} 周。下周建议：${actionsOf(e)[0].t}。</div></div></div>`;
+ $("courses").innerHTML=COURSES.map((c,i)=>`<div class="action"><b>${c.t}</b><div class="note" style="margin:6px 0">${c.d}</div><button class="btn mini ghost" onclick="copySkill(${i})">复制提示词</button></div>`).join("");
+}
+function copySkill(i){const ta=document.createElement("textarea");ta.value=COURSES[i].s;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();}
+function enterRoom(){goStep(5);renderRoom();}
+function loginOld(){
+ const id=$("loginShop").value.trim().toUpperCase(),p=$("loginPhone").value.trim();
+ if(!E[id]){$("loginMsg").textContent="未找到该店铺：请检查 ID，或从上方第 1 步报名。";return;}
+ if(!/^\d{11}$/.test(p)){$("loginMsg").textContent="请输入 11 位手机号";return;}
+ CUR=E[id];CUR.id=id;goStep(5);renderRoom();
+}
+function renderRoom(){
+ const e=CUR,p=predict(e),r=rate(e);
+ $("rName").textContent=e.name;
+ $("rMeta").innerHTML=`${e.region} · ${e.team} · ${e.group}<br>军团长：${esc(e.leader)}<br>参谋长：${esc(e.po)}`;
+ $("rTargets").innerHTML=`<span class="pill info">GMV 目标 ${wan(e.gT)}</span><span class="pill info">L3+ 目标 ${e.lT} 个</span><span class="pill info">新客目标 ${e.nT} 个</span><span class="pill ${r>=TP?"good":"bad"}">${r>=TP?"进度在线":"进度落后"}</span>${e.awb==="否"?'<span class="pill bad">AWB 未配置</span>':'<span class="pill good">AWB 已配置</span>'}`;
+ $("rConclusion").innerHTML=`目前完成 <span class="big">${pct(r)}</span>，时间进度 ${pct(TP)}；预计月底达成 <b>${pct(p.pr)}</b>${p.gap>0?`，缺口约 <b>${wan(p.gap)}</b>`:"，有望超额"}。<br><span class="note">最弱环节：${esc(weakest(e))}</span>`;
+ $("rProgress").innerHTML=`<table><tr><th>指标</th><th class="num">目标</th><th class="num">当前</th><th class="num">完成率</th></tr>
+ <tr><td>GMV（信保实收）</td><td class="num">${wan(e.gT)}</td><td class="num">${wan(e.g)}</td><td class="num">${pct(r)}</td></tr>
+ <tr><td>L3+ 商机</td><td class="num">${e.lT}</td><td class="num">${e.l}</td><td class="num">${pct(e.lT?e.l/e.lT:0)}</td></tr>
+ <tr><td>新成交买家</td><td class="num">${e.nT}</td><td class="num">${e.n}</td><td class="num">${pct(e.nT?e.n/e.nT:0)}</td></tr></table>`;
+ const cards=[["① 进度卡",`GMV 完成率 ${pct(r)}；L3+ ${e.l}/${e.lT}；新客 ${e.n}/${e.nT}；月底预测 ${pct(p.pr)}。`],["② 诊断卡",`流量 ${pct(e.vis)}；回复率 ${pct(e.reply)}；样品单转正 ${pct(e.conv)}（均值 ${pct(e.avg)}）；优爆品 +${e.up}。`],["③ TODO 卡",`上周动作 ${e.td}/${e.ta}；连续未复盘 ${e.noRev} 周。`]];
+ $("rCards").innerHTML=cards.map(c=>`<div class="action"><b>${c[0]}</b><div class="note" style="margin-top:6px">${c[1]}</div></div>`).join("");
+ $("rActions").innerHTML=actionsOf(e).map(a=>`<div class="action"><b>${a.t}</b><div class="note" style="margin-top:4px">${a.d}</div><span class="pill info">配套工具：${a.s}</span></div>`).join("");
+ const others=Object.values(E).filter(x=>x.id!==e.id);
+ $("rRank").innerHTML=[...others,e].sort((a,b)=>rate(b)-rate(a)).map((x,i)=>`<div class="kv"><span>${i+1}. ${x.id===e.id?"<b>我</b> ":x.name}${x.id===e.id?"（我）":""}</span><b>${pct(rate(x))}</b></div>`).join("");
+ $("rContact").innerHTML=`${esc(e.po)}<br>每周一次战队复盘（七环节 SOP），时间地点以参谋长通知为准。`;
+ $("rTodo").innerHTML=e.todos.map(t=>`<label class="todo"><input type="checkbox"><span>${esc(t)}</span></label>`).join("");
+}
+function downloadCards(){
+ if(!CUR)return;
+ const css=document.querySelector("style").innerHTML;
+ const html=`<html lang="zh-CN"><head><meta charset="UTF-8"><title>${CUR.id} 三张卡</title><style>${css}</style></head><body><div class="wrap"><h2>${esc(CUR.name)}｜我的三张卡</h2>${$("rCards").innerHTML}<h3>下一步动作</h3>${$("rActions").innerHTML}</div></body></html>`;
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([html],{type:"text/html;charset=utf-8"}));a.download=CUR.id+"_三张卡.html";a.click();
+}
+</script>
+</body>
+</html>
